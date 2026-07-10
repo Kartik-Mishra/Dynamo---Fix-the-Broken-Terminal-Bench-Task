@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py FFFF                                            [100%]
+
+=================================== FAILURES ===================================
+______________________ test_report_exists_and_valid_json _______________________
+
+    def test_report_exists_and_valid_json():
+        """1. The output report must be saved exactly at the absolute path `/app/report.json` and contain valid JSON."""
+>       assert REPORT_PATH.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:9: AssertionError
+_____________________________ test_total_requests ______________________________
+
+    def test_total_requests():
+        """2. The JSON report must contain the key "total_requests" with the total number of requests in the log as an integer."""
+>       assert REPORT_PATH.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:19: AssertionError
+_______________________________ test_unique_ips ________________________________
+
+    def test_unique_ips():
+        """3. The JSON report must contain the key "unique_ips" with the count of unique client IP addresses as an integer."""
+>       assert REPORT_PATH.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:29: AssertionError
+________________________________ test_top_path _________________________________
+
+    def test_top_path():
+        """4. The JSON report must contain the key "top_path" with the most frequently requested URL path as a string."""
+>       assert REPORT_PATH.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_report_exists_and_valid_json - Assertio...
+FAILED ../tests/test_outputs.py::test_total_requests - AssertionError: no rep...
+FAILED ../tests/test_outputs.py::test_unique_ips - AssertionError: no report....
+FAILED ../tests/test_outputs.py::test_top_path - AssertionError: no report.js...
+============================== 4 failed in 0.07s ===============================

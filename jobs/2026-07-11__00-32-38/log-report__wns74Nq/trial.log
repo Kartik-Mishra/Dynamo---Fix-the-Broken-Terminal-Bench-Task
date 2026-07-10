@@ -1,0 +1,17 @@
+Skipping image OS validation for hb__ea04ebfa1da1756521eabc8caf347cb3: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\Kartik\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+  File "C:\Users\Kartik\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1025, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\Kartik\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1010, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\Kartik\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+  File "C:\Users\Kartik\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 631, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__wns74nq__env --project-directory C:\Users\Kartik\Desktop\fix-task-broken\log-report\environment -f C:\Users\Kartik\AppData\Local\Temp\tmpqj5rmz3o\log-report__wns74Nq__env-docker-compose-resources.json -f C:\Users\Kartik\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\Kartik\AppData\Local\Temp\tmpymcylx8r\docker-compose-mounts.json -f C:\Users\Kartik\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-egress-control.yaml -f C:\Users\Kartik\AppData\Local\Temp\tmpco5k8u3h\docker-compose-egress-control-services.json cp main:/app/report.json jobs\2026-07-11__00-32-38\log-report__wns74Nq\artifacts\app\report.json. Return code: 1. Stdout:  log-report__wns74nq__env-main-1 Copying log-report__wns74nq__env-main-1:/app/report.json to jobs\2026-07-11__00-32-38\log-report__wns74Nq\artifacts\app\report.json
+Error response from daemon: Could not find the file /app/report.json in container 429dbb44c11c99579a7c07ae8b20a1817d5c0662f29779bed161509d9b421175
+. Stderr: None. 

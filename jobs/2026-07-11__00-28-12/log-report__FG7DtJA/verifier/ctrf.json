@@ -1,0 +1,59 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 3,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1783709927.294293,
+            "stop": 1783709927.3566086
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists_and_valid_json",
+                "status": "passed",
+                "duration": 0.0013950899997325905,
+                "start": 1783709927.3192074,
+                "stop": 1783709927.3220184,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0014235910002753371,
+                "start": 1783709927.3225462,
+                "stop": 1783709927.3497055,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_total_requests():\n        \"\"\"2. The JSON report must contain the key \"total_requests\" with the total number of requests in the log as an integer.\"\"\"\n        assert REPORT_PATH.exists(), \"no report.json found\"\n        with open(REPORT_PATH) as f:\n            data = json.load(f)\n        assert \"total_requests\" in data, \"total_requests key missing\"\n        assert isinstance(data[\"total_requests\"], int), \"total_requests must be an integer\"\n>       assert data[\"total_requests\"] == 6, f\"expected total_requests to be 6, got {data['total_requests']}\"\nE       AssertionError: expected total_requests to be 6, got 16\nE       assert 16 == 6\n\n/tests/test_outputs.py:24: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_unique_ips",
+                "status": "passed",
+                "duration": 0.0009779629999684403,
+                "start": 1783709927.35007,
+                "stop": 1783709927.35232,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_top_path",
+                "status": "passed",
+                "duration": 0.0012562789997900836,
+                "start": 1783709927.3529108,
+                "stop": 1783709927.3554919,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}
